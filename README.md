@@ -95,7 +95,7 @@ The totals in this project match the AFDC 2023 figures (for example, 3,555,900 E
 
 ## Data Preparation
 
-The raw import contained **102 rows for 51 jurisdictions**: every jurisdiction appeared twice, once with `Methanol` as `NULL` and once with `0`.
+The raw MySQL table contained **102 rows for 51 jurisdictions**: every jurisdiction appeared twice, once with `Methanol` as `NULL` and once with `0`. This happened because two versions of the file were loaded into the same table: the final `Vehicle Data.csv` (51 rows, with a Methanol column) and an earlier comma-free copy made for easier SQL import that had no Methanol column, so those rows came in with Methanol as `NULL`. The CSV in this repo is the 51-row version; `DataCleaning.sql` shows how the duplicated table was cleaned.
 
 A layered workflow preserves the original data while producing a clean analytical dataset.
 
@@ -336,10 +336,7 @@ U.S.-EV-Market-Share/
 │   ├── U.S. Electric Vehicle Market Share/
 │   │   ├── MarketOverview.png            dashboard page 1
 │   │   ├── MarketOpportunity.png         dashboard page 2
-│   │   ├── FuelTransition.png            dashboard page 3
-│   │   ├── ev_adoption_by_state.csv      exported query results
-│   │   ├── state_fuel_market_share.csv   exported query results
-│   │   └── alt_fuel_meaningful_vs_niche.csv
+│   │   └── FuelTransition.png            dashboard page 3
 │   ├── Vehicle Data.csv                  source data (AFDC 2023)
 │   ├── DataCleaning.sql                  raw to clean table
 │   ├── AnalysisDes.sql                   metrics view and business questions
